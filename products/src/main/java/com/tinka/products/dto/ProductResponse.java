@@ -42,12 +42,7 @@ class AnalyticsDto {
     private Integer cartAdds;
 }
 
-@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
-class ReviewSummaryDto {
-    private Double average;
-    private Integer count;
-    private Map<Integer,Integer> breakdown;
-}
+
 
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 class WorkflowDto {

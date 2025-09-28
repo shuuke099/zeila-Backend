@@ -4,36 +4,37 @@
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<!-- ✅ Inherit from parent -->
 	<parent>
 		<groupId>com.tinka</groupId>
-		<artifactId>tinka-backend</artifactId>
+		<artifactId>zeila-backend</artifactId>
 		<version>1.0.0</version>
 	</parent>
 
 	<artifactId>config-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>config-server</name>
-	<description>Spring Cloud Config Server for Tinka Marketplace</description>
+	<description>Spring Cloud Config Server for AfroOcean Marketplace</description>
 
 	<dependencies>
-		<!-- ✅ Spring Cloud Config Server -->
+		<!-- Spring Cloud Config Server -->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-config-server</artifactId>
 		</dependency>
 
-		<!-- ✅ Monitoring and Security -->
+		<!-- Monitoring -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
+
+		<!-- Security -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 
-		<!-- ✅ Testing -->
+		<!-- Testing -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -45,5 +46,4 @@
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
-
 </project>

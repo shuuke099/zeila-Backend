@@ -16,7 +16,7 @@ public interface ProductMapper {
             @Mapping(target = "audit", ignore = true),
             @Mapping(target = "workflow", ignore = true),
             @Mapping(target = "analytics", ignore = true),
-            @Mapping(target = "reviewSummary", ignore = true),
+            @Mapping(target = "reviewSummary", ignore = true), // ignore JPA embedded
             @Mapping(target = "seo", source = "seo"),
             @Mapping(target = "marketing", source = "marketing"),
             @Mapping(target = "location", source = "location"),
@@ -39,7 +39,6 @@ public interface ProductMapper {
             @Mapping(target = "media", source = "media"),
             @Mapping(target = "marketing", source = "marketing"),
             @Mapping(target = "analytics", source = "analytics"),
-            @Mapping(target = "reviews", source = "reviewSummary"),
             @Mapping(target = "workflow", source = "workflow"),
             @Mapping(target = "audit.createdAt", source = "audit.createdAt", dateFormat = "yyyy-MM-dd'T'HH:mm:ss"),
             @Mapping(target = "audit.updatedAt", source = "audit.updatedAt", dateFormat = "yyyy-MM-dd'T'HH:mm:ss"),
@@ -52,7 +51,8 @@ public interface ProductMapper {
             @Mapping(target = "seo", source = "seo"),
             @Mapping(target = "price.amount", source = "price.amount", defaultValue = "0"),
             @Mapping(target = "price.originalPrice", source = "price.originalPrice", defaultValue = "0"),
-            @Mapping(target = "inventory.quantity", source = "inventory.quantity", defaultValue = "0")
+            @Mapping(target = "inventory.quantity", source = "inventory.quantity", defaultValue = "0"),
+            @Mapping(target = "reviews", ignore = true)
     })
     ProductResponse toResponse(Product product);
 }

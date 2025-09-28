@@ -5,18 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.tinka</groupId>
-    <artifactId>tinka-backend</artifactId>
+    <artifactId>zeila-backend</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
-    <name>Tinka Backend Parent</name>
+    <name>Zeila Backend Parent</name>
 
     <modules>
-        <module>common-kafka</module>
         <module>auth</module>
         <module>products</module>
-        <module>orders</module>
-        <module>payments</module>
-        <module>notification</module>
         <module>reviews</module>
         <module>gateway</module>
         <module>eureka</module>
@@ -31,7 +27,6 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
 
-    <!-- BOMs + central version management -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -48,33 +43,21 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
-            <!-- Common Kafka version managed here -->
-            <dependency>
-                <groupId>com.tinka</groupId>
-                <artifactId>common-kafka</artifactId>
-                <version>${project.version}</version>
-            </dependency>
             <dependency>
                 <groupId>software.amazon.awssdk</groupId>
                 <artifactId>s3</artifactId>
                 <version>2.34.5</version>
             </dependency>
-
-
         </dependencies>
     </dependencyManagement>
+
     <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.thoughtworks.xstream</groupId>
-            <artifactId>xstream</artifactId>
-            <version>1.4.21</version>
-        </dependency>
     </dependencies>
+
     <build>
         <pluginManagement>
             <plugins>

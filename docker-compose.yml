@@ -1,0 +1,124 @@
+version: "3.9"
+
+services:
+  # ------------------------
+  # Database
+  # ------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # ------------------------
+  # Redis
+  # ------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # ------------------------
+  # Config Server
+  # ------------------------
+  config-server:
+    build: ./config-server
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      CONFIG_USER: ${CONFIG_USER}
+      CONFIG_PASS: ${CONFIG_PASS}
+    depends_on:
+      - postgres
+      - redis
+
+  # ------------------------
+  # Eureka
+  # ------------------------
+  eureka:
+    build: ./eureka
+    container_name: eureka
+    ports:
+      - "8761:8761"
+    depends_on:
+      - config-server
+
+  # ------------------------
+  # Auth Service
+  # ------------------------
+  auth:
+    build: ./auth
+    container_name: auth
+    ports:
+      - "8001:8001"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    depends_on:
+      - config-server
+      - eureka
+      - postgres
+      - redis
+
+  # ------------------------
+  # Products Service
+  # ------------------------
+  products:
+    build: ./products
+    container_name: products
+    ports:
+      - "8002:8002"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    depends_on:
+      - config-server
+      - eureka
+      - postgres
+      - redis
+
+  # ------------------------
+  # Reviews Service
+  # ------------------------
+  reviews:
+    build: ./reviews
+    container_name: reviews
+    ports:
+      - "8006:8006"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    depends_on:
+      - config-server
+      - eureka
+      - postgres
+      - redis
+
+  # ------------------------
+  # Gateway
+  # ------------------------
+  gateway:
+    build: ./gateway
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    depends_on:
+      - eureka
+      - auth
+      - products
+      - reviews
+
+volumes:
+  postgres_data:
+  redis_data:

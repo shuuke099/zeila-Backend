@@ -1,22 +1,38 @@
-# reviews-prod.yml
 spring:
+  application:
+    name: reviews
+
   datasource:
-    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB:reviews_db}
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      ddl-auto: validate        # prod: verify schema only
+      ddl-auto: validate        # prod: verify schema only, no auto-updates
     show-sql: false
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
-  kafka:
-    consumer:
-      group-id: reviews-service-prod
-    listener:
-      missing-topics-fatal: true   # prod: fail fast if required topics missing
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka:8761/eureka/
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      probes:
+        enabled: true
 
 logging:
   level:

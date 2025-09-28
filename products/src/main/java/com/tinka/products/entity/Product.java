@@ -22,6 +22,8 @@ public class Product {
 
     @Column(nullable = false)
     private String sellerId;
+    @Column(nullable = false)
+    private String region;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

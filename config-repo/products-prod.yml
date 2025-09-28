@@ -1,14 +1,16 @@
-# products-prod.yml
 spring:
+  application:
+    name: products
+
   datasource:
-    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    url: jdbc:postgresql://${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB:products_db}
     username: ${POSTGRES_USER}
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: validate       # prod: validate schema, don’t auto-create
     show-sql: false
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
@@ -19,18 +21,32 @@ spring:
       timeout: 60000
       # ssl: true   # uncomment if your Redis requires TLS
 
-  kafka:
-    consumer:
-      group-id: products-service-prod
-    listener:
-      missing-topics-fatal: true     # prod: fail fast if required topics missing
-
 feign:
   client:
     config:
       default:
         connect-timeout: 5000
         read-timeout: 5000
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka:8761/eureka/
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      probes:
+        enabled: true
 
 logging:
   level:

@@ -6,7 +6,7 @@
 
 	<parent>
 		<groupId>com.tinka</groupId>
-		<artifactId>tinka-backend</artifactId>
+		<artifactId>zeila-backend</artifactId>
 		<version>1.0.0</version>
 	</parent>
 
@@ -16,31 +16,31 @@
 	<description>Routes all frontend and mobile traffic</description>
 
 	<dependencies>
-		<!-- Reactive Spring Cloud Gateway (correct) -->
+		<!-- Spring Cloud Gateway -->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-gateway</artifactId>
 		</dependency>
 
-		<!-- Config client -->
+		<!-- Config Client -->
 		<dependency>
 			<groupId>org.springframework.cloud</groupId>
 			<artifactId>spring-cloud-starter-config</artifactId>
 		</dependency>
 
-		<!-- Monitoring -->
+		<!-- Actuator for health & monitoring -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 
-		<!-- Bean Validation (ok with WebFlux) -->
+		<!-- Validation -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-validation</artifactId>
 		</dependency>
 
-		<!-- Dev tools (omit in prod images if you want) -->
+		<!-- Dev Tools (optional, local use only) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
@@ -53,8 +53,8 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
-			<!-- Exclude MVC test bits (optional) -->
 			<exclusions>
+				<!-- Remove MVC test libs (not used in WebFlux) -->
 				<exclusion>
 					<groupId>org.junit.vintage</groupId>
 					<artifactId>junit-vintage-engine</artifactId>

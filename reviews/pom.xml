@@ -5,7 +5,7 @@
 
 	<parent>
 		<groupId>com.tinka</groupId>
-		<artifactId>tinka-backend</artifactId>
+		<artifactId>zeila-backend</artifactId>
 		<version>1.0.0</version>
 	</parent>
 
@@ -14,7 +14,7 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>reviews</name>
-	<description>Reviews Service for Tinka Marketplace</description>
+	<description>Reviews Service for AfroOcean Marketplace</description>
 
 	<properties>
 		<java.version>21</java.version>
@@ -45,23 +45,6 @@
 			<artifactId>spring-cloud-starter-config</artifactId>
 		</dependency>
 
-		<!-- Kafka -->
-		<dependency>
-			<groupId>org.springframework.kafka</groupId>
-			<artifactId>spring-kafka</artifactId>
-		</dependency>
-
-		<!-- Common Kafka module (shared events/producers/config) -->
-		<dependency>
-			<groupId>com.tinka</groupId>
-			<artifactId>common-kafka</artifactId>
-			<version>1.0.0</version>
-		</dependency>
-		<dependency>
-			<groupId>software.amazon.awssdk</groupId>
-			<artifactId>s3</artifactId>
-		</dependency>
-
 		<!-- Database -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
@@ -69,14 +52,14 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- Lombok (same pattern as auth) -->
+		<!-- Lombok -->
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<optional>true</optional>
 		</dependency>
 
-		<!-- Dev Tools (runtime, optional) -->
+		<!-- Dev Tools -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-devtools</artifactId>
@@ -84,29 +67,17 @@
 			<optional>true</optional>
 		</dependency>
 
-		<!-- Testing (match auth style) -->
+		<!-- Testing -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.security</groupId>
-			<artifactId>spring-security-test</artifactId>
-			<version>6.2.3</version>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.kafka</groupId>
-			<artifactId>spring-kafka-test</artifactId>
-			<version>3.3.7</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
 
 	<build>
 		<plugins>
-			<!-- Inherits versions from parent pluginManagement; keep same config style as auth -->
+			<!-- Compiler plugin inherits from parent -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>

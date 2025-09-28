@@ -5,7 +5,7 @@
 
 	<parent>
 		<groupId>com.tinka</groupId>
-		<artifactId>tinka-backend</artifactId>
+		<artifactId>zeila-backend</artifactId>
 		<version>1.0.0</version>
 	</parent>
 
@@ -14,7 +14,7 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>products</name>
-	<description>Product microservice for Tinka Marketplace</description>
+	<description>Products Service for AfroOcean Marketplace</description>
 
 	<properties>
 		<java.version>21</java.version>
@@ -45,24 +45,7 @@
 			<artifactId>spring-cloud-starter-config</artifactId>
 		</dependency>
 
-		<!-- Kafka (use spring-kafka, not starter-kafka, for max compatibility with parent) -->
-		<dependency>
-			<groupId>org.springframework.kafka</groupId>
-			<artifactId>spring-kafka</artifactId>
-		</dependency>
-
-		<!-- Common Kafka/events/config module -->
-		<dependency>
-			<groupId>com.tinka</groupId>
-			<artifactId>common-kafka</artifactId>
-			<version>1.0.0</version>
-		</dependency>
-		<dependency>
-			<groupId>software.amazon.awssdk</groupId>
-			<artifactId>s3</artifactId>
-		</dependency>
-
-		<!-- Database: Postgres -->
+		<!-- Database -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
@@ -76,7 +59,7 @@
 			<optional>true</optional>
 		</dependency>
 
-		<!-- MapStruct (optional) -->
+		<!-- MapStruct (DTO Mapping) -->
 		<dependency>
 			<groupId>org.mapstruct</groupId>
 			<artifactId>mapstruct</artifactId>
@@ -97,20 +80,11 @@
 			<optional>true</optional>
 		</dependency>
 
-		<!-- Test -->
+		<!-- Testing -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.kafka</groupId>
-			<artifactId>spring-kafka-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.security</groupId>
-			<artifactId>spring-security-core</artifactId>
 		</dependency>
 	</dependencies>
 
